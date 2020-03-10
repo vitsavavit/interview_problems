@@ -1,50 +1,57 @@
-
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Prob3v5 {
-    public static void main(String[] args) {
+    public static String main(String[] args) {
+        String s = "";
+        ArrayList<String> output = new ArrayList<String>();  
         Scanner in = new Scanner(System.in);
         int n = in.nextInt();
         int count = 1;
         for (int i = 0; i < n; i++) {
             if (i == 0) {
                 for (int j = n / 2; j >= i; j--) {
-                    System.out.print(" ");
+                    output.add(" ");
                 }
-                System.out.print("*");
+                output.add("*");
 
             } else if (i <= n / 2) {
                 count += 2;
                 if (n % 2 == 0 && i == n / 2) {
                     count -= 2;
                     for (int j = n / 2; j >= i - 1; j--) {
-                        System.out.print(" ");
+                        output.add(" ");
                     }
                 } else {
                     for (int j = n / 2; j >= i; j--) {
-                        System.out.print(" ");
+                        output.add(" ");
                     }
                 }
                 for (int k = 0; k < count; k++) {
-                    System.out.print("*");
+                    output.add("*");
                 }
             } else {
                 count -= 2;
                 if (n % 2 == 0) {
                     for (int j = 0; j <= i - n / 2 + 1; j++) {
-                        System.out.print(" ");
+                        output.add(" ");
                     }
                 } else {
                     for (int j = 0; j <= i - n / 2; j++) {
-                        System.out.print(" ");
+                        output.add(" ");
                     }
                 }
                 for (int k = 0; k < count; k++) {
-                    System.out.print("*");
+                    output.add("*");
                 }
             }
 
-            System.out.println();
+            output.add("\n");
         }
+        for(int i=0; i<output.size()-1; i++){
+             s += output.get(i);
+         }
+         System.out.print(s);
+         return s;
     }
 }
