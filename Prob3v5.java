@@ -4,9 +4,11 @@ import java.util.Scanner;
 public class Prob3v5 {
     public static String main(String[] args) {
         String s = "";
-        ArrayList<String> output = new ArrayList<String>();  
+        System.out.print("Enter n number: ");
+        ArrayList<String> output = new ArrayList<String>();
         Scanner in = new Scanner(System.in);
         int n = in.nextInt();
+        output.add("n = " +n+ "\n");
         int count = 1;
         for (int i = 0; i < n; i++) {
             if (i == 0) {
@@ -48,7 +50,7 @@ public class Prob3v5 {
 
             output.add("\n");
         }
-        for(int i=0; i<output.size()-1; i++){
+        for(int i=0; i<output.size(); i++){
              s += output.get(i);
          }
          System.out.print(s);
