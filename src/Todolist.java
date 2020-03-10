@@ -12,7 +12,7 @@ public class Todolist {
     public static void main(String[] args) throws IOException, InterruptedException {
 
         Path workingDirectory = Paths.get("").toAbsolutePath();
-        String path = workingDirectory.toString();
+        String path = workingDirectory.getParent().toString();
 
         while (true) {
 
@@ -67,7 +67,7 @@ public class Todolist {
                 System.out.println("6. Exit.");
                 Scanner in3 = new Scanner(System.in);
                 int p = in3.nextInt();
-
+                clearScreen();
                 switch (p) {
                     case 1:
                         printTask.println("1. Fizz Buzz Counting.");
@@ -142,10 +142,12 @@ public class Todolist {
                         break;
                 }
             } else if (input == 2) {
+                clearScreen();
                 File f = new File(path);
                 File[] listOfFle = f.listFiles();
                 ArrayList<String> fileTxt = new ArrayList<>();
                 int j = 0;
+                System.out.println("All Tasks:");
                 for (int i = 0; i < listOfFle.length; i++) {
                     if (listOfFle[i].isFile()) {
                         String name = listOfFle[i].getName();
@@ -153,9 +155,12 @@ public class Todolist {
                         System.out.println((j++) + " Task " + listOfFle[i].getName());
                     }
                 }
-                System.out.print("Choose Task you want to delete: ");
+                System.out.print("Choose Task you want to delete | '000' to exit : ");
                 Scanner filein = new Scanner(System.in);
                 int file = filein.nextInt();
+                if(file == 000){
+                    continue;
+                }
                 File positionFile = new File(path + "/" + fileTxt.get(file));
                 if (positionFile.delete()) {
                     System.out.println("Task deleted successfully");
@@ -163,6 +168,8 @@ public class Todolist {
                     System.out.println("Failed to delete the Task");
                 }
             } else if (input == 3) {
+                clearScreen();
+                System.out.println("All Tasks:");
                 File f = new File(path);
                 File[] listOfFle = f.listFiles();
                 ArrayList<String> fileTxt = new ArrayList<>();
@@ -175,9 +182,7 @@ public class Todolist {
                 }
 
             } else if (input == 4) {
-
                 break;
-
             }
 
         }
